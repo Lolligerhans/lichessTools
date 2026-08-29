@@ -289,10 +289,15 @@
           analysis.ceval.worker?.stop();
           analysis.ceval.download = undefined;
           if (analysis.node.ceval) {
+            const fakeDepthToTrickLichessIntoAcceptingCurrentEvaluation = 100;
             const depth = analysis.node.ceval.depth;
             if (analysis.practice?.running()) {
-              analysis.node.ceval.depth = 100;
+              analysis.node.ceval.depth = fakeDepthToTrickLichessIntoAcceptingCurrentEvaluation;
               analysis.practice.onCeval();
+              analysis.node.ceval.depth = depth;
+            } else if (analysis.retro) {
+              analysis.node.ceval.depth = fakeDepthToTrickLichessIntoAcceptingCurrentEvaluation;
+              analysis.retro.onCeval();
               analysis.node.ceval.depth = depth;
             } else {
               if (curDepth>depth) {
