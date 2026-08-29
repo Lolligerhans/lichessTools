@@ -296,11 +296,12 @@
               analysis.practice.onCeval();
               analysis.node.ceval.depth = depth;
             } else if (analysis.retro) {
-              const reset = analysis.node.ceval.nodes ?? undefined;
+              const doResetEval = analysis.node.ceval == null;
+              const resetNodes = doResetEval?.nodes;
               const fakeNodesToTrickLichessIntoAcceptingCurrentEvaluaion = 1000000;
               analysis.node.ceval.nodes = fakeNodesToTrickLichessIntoAcceptingCurrentEvaluaion;
               analysis.retro.onCeval();
-              if (reset !== undefined) analysis.node.ceval.nodes = reset;
+              if (doResetEval) analysis.node.ceval.nodes = resetNodes;
             } else {
               if (curDepth>depth) {
                 analysis.node.ceval.depth = curDepth;
