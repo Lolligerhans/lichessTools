@@ -254,7 +254,6 @@
 
       const isPractice = analysis.practice?.running() || analysis.study?.practice;
       if (isPractice && !this.options.practice) return;
-      if (analysis.retro) return;
       if (!analysis.cevalEnabled()) return;
 
       const node = work?.path
